@@ -8,3 +8,33 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+.form {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+  gap: 8px;
+}
+
+.form input {
+  width: 272px;
+  height: 40px;
+  padding-left: 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  outline: none;
+}
+
+.form button {
+  padding: 8px 16px;
+  width: 91px;
+  height: 40px;
+
+  font-weight: 500;
+  font-size: 16px;
+
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  background-color: #4e75ff;
+}
