@@ -1,6 +1,5 @@
 import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
-import { list } from 'postcss';
 
 const lightbox = new GLightbox({
   selector: '.gallery a',
@@ -22,7 +21,7 @@ export function createGallery(images) {
       }) =>
         `<li class="gallery-item">
         <a class='gallery-link' href='${largeImageURL}'>
-          <img class='gallery-image' src=${webformatURL} alt='${tags}'/>
+          <img class='gallery-image' src='${webformatURL}' alt='${tags}'/>
         </a>
         <div class='info'>
         <p class='info-item'>Likes: ${likes}</p>

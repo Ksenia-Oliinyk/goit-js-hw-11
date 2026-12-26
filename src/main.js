@@ -9,7 +9,47 @@ import {
   showLoader,
   hideLoader,
 } from './js/render-functions';
-import iziToast from 'izitoast';
+import iziToast, { show } from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 
-getImagesByQuery();
+const form = document.querySelector('.form');
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const searchText = event.currentTarget.elements['search-text'].value.trim();
+  clearGallery();
+
+  if (!searchText) {
+    iziToast.warning({
+      message: 'Please enter a search query.',
+      position: 'topRight',
+    });
+    return;
+  }
+
+  showLoader();
+
+  getImagesByQuery(searchText)
+    .then(data => {
+      if (!data.hits.length) {
+        iziToast.info({
+          message:
+            'Sorry, there are no images matching your search query. Please try again!',
+          position: 'topRight',
+        });
+        return;
+      }
+
+      createGallery(data.hits);
+    })
+    .catch(() => {
+      iziToast.error({
+        message: 'Please enter a search query.',
+        position: 'topRight',
+      });
+    })
+    .finally(() => {
+      hideLoader();
+    });
+});

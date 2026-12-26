@@ -38,3 +38,7 @@ body {
   color: #fff;
   background-color: #4e75ff;
 }
+
+.is-hidden {
+  display: none;
+}
