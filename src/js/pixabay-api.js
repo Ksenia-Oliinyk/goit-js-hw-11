@@ -14,7 +14,5 @@ export function getImagesByQuery(query) {
         safesearch: true,
       },
     })
-    .then(res => {
-      console.log(res.data);
-    });
+    .then(res => res.data);
 }
