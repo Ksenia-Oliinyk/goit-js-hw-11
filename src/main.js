@@ -45,7 +45,7 @@ form.addEventListener('submit', event => {
     })
     .catch(() => {
       iziToast.error({
-        message: 'Please enter a search query.',
+        message: 'Failed to load images. Please try again later.',
         position: 'topRight',
       });
     })
